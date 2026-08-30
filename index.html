@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen — Modern Store</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hero-wrap{background:linear-gradient(120deg,#eef1ff,#e6f8f2)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .hero-art{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,#6d8bff,#31c9a8);display:flex;align-items:center;justify-content:center;font-size:5rem;box-shadow:var(--shadow-lg)}
+  .thumb{aspect-ratio:1;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#fff}
+  .prod{overflow:hidden;transition:.16s;cursor:pointer}
+  .prod:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .prod .b{padding:14px}
+  .price{font-weight:800;font-size:1.1rem}
+  .cat{padding:24px;text-align:center;transition:.16s;cursor:pointer}
+  .cat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .cat .e{font-size:2.2rem;margin-bottom:8px}
+  .quote{padding:22px}.quote p{font-style:italic;margin-bottom:12px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6d8bff,#31c9a8)}
+  .cta{background:linear-gradient(120deg,#4a6bff,#3552d8);color:#fff;border-radius:22px;padding:48px;text-align:center;margin:50px 0}
+  section{padding:46px 0}
+  h2{font-size:1.9rem;letter-spacing:-.6px;margin-bottom:6px}
+</style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap">
+    <div class="brand">Lumen<span>.</span></div>
+    <div class="links"><a href="#shop">Shop</a><a href="#cats">Categories</a><a href="#reviews">Reviews</a></div>
+    <button class="btn primary sm" style="margin-left:auto" onclick="toast('Demo store — cart is illustrative')">🛒 Cart (0)</button>
+  </div></nav>
+
+  <div class="hero-wrap"><div class="wrap hero"><div class="hero-grid">
+    <div>
+      <span class="pill">New season</span>
+      <h1>Tech that fits your life.</h1>
+      <p>Audio, wearables and everyday gear — thoughtfully designed, fairly priced, delivered fast.</p>
+      <div class="flex gap wrapf"><a class="btn primary" href="#shop">Shop now</a><a class="btn" href="#cats">Browse categories</a></div>
+    </div>
+    <div class="hero-art">🎧</div>
+  </div></div></div>
+
+  <section id="cats" class="wrap">
+    <h2>Shop by category</h2><p class="muted" style="margin-bottom:24px">Find what you need, faster.</p>
+    <div class="grid g4" id="catGrid"></div>
+  </section>
+
+  <section id="shop" class="wrap">
+    <h2>Featured products</h2><p class="muted" style="margin-bottom:24px">Hand-picked this week.</p>
+    <div class="grid auto" id="products"></div>
+  </section>
+
+  <div class="wrap"><div class="cta">
+    <h2 style="color:#fff">Get 10% off your first order</h2>
+    <p style="opacity:.9;margin:8px 0 20px">Join the newsletter for launches and deals.</p>
+    <form class="flex gap center" style="justify-content:center;flex-wrap:wrap" onsubmit="event.preventDefault();toast('Subscribed! (demo)')">
+      <input class="input" style="max-width:280px" placeholder="you@example.com" required>
+      <button class="btn" style="background:#fff;color:#3552d8">Subscribe</button>
+    </form>
+  </div></div>
+
+  <section id="reviews" class="wrap">
+    <h2>What customers say</h2><p class="muted" style="margin-bottom:24px">Rated 4.8/5 by 12,000+ shoppers.</p>
+    <div class="grid g3" id="reviewGrid"></div>
+  </section>
+
+  <footer class="footer"><div class="wrap flex between wrapf gap">
+    <div><div class="brand" style="margin-bottom:6px">Lumen<span>.</span></div><span>© 2026 Lumen Store. Demo landing page.</span></div>
+    <div class="flex gap"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+  </div></footer>
+
+<script>
+  function toast(m){let h=document.getElementById("toasts");if(!h){h=document.createElement("div");h.id="toasts";document.body.appendChild(h);}const t=document.createElement("div");t.className="toast";t.textContent=m;h.appendChild(t);setTimeout(()=>t.remove(),2600);}
+  const cats=[["🎧","Audio"],["⌚","Wearables"],["💻","Computing"],["🔌","Accessories"]];
+  const products=[
+    ["🎧","Aurora Headphones",129,"#6d8bff"],["🔊","Vibe Speaker",54,"#31c9a8"],["⌚","Chrono Watch",199,"#e5a11a"],
+    ["🎮","Nova Controller",64,"#8b5cf6"],["🖱️","Glide Mouse",39,"#ec4899"],["⌨️","Cobalt Keyboard",109,"#4a6bff"],
+    ["🔋","Portal Power Bank",44,"#22a06b"],["📷","Lumen Webcam",74,"#e5484d"]];
+  const reviews=[["Ada O.","Incredible sound and the battery really lasts. My daily driver now."],["Marcus T.","Fast shipping, premium feel. Worth every penny."],["Lena K.","Clean design and great support when I had a question."]];
+  document.getElementById("catGrid").innerHTML=cats.map(([e,n])=>`<div class="card cat"><div class="e">${e}</div><b>${n}</b></div>`).join("");
+  document.getElementById("products").innerHTML=products.map(([e,n,p,c])=>`
+    <div class="card prod" onclick="toast('Added ${n} to cart (demo)')">
+      <div class="thumb" style="background:linear-gradient(135deg,${c},#222c44)">${e}</div>
+      <div class="b"><div style="font-weight:600;margin-bottom:6px">${n}</div>
+      <div class="flex between items"><span class="price">$${p}</span><button class="btn primary sm">Add</button></div></div>
+    </div>`).join("");
+  document.getElementById("reviewGrid").innerHTML=reviews.map(([n,q])=>`
+    <div class="card quote"><p>"${q}"</p><div class="flex items gap"><div class="avatar"></div><div><b>${n}</b><div class="muted" style="font-size:.82rem">★★★★★</div></div></div></div>`).join("");
+</script>
+</body>
+</html>
